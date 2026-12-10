@@ -58,9 +58,10 @@ class SetupTests(unittest.TestCase):
 
     def test_reject_short_admin_password(self):
         db.create_all()
+        short_password = secrets.token_hex(2)
         result = self.runner.invoke(
             args=['create-admin', '--username', 'demo', '--email', 'demo@example.invalid'],
-            input='short\nshort\n',
+            input=f'{short_password}\n{short_password}\n',
         )
         self.assertNotEqual(result.exit_code, 0)
         self.assertEqual(User.query.count(), 0)

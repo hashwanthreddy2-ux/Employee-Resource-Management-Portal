@@ -32,6 +32,8 @@ config.local.py
 *.sqlite3
 *.sql
 *.sql.*
+# Reviewed structure only; never allow data dumps alongside this file.
+!database/schema.sql
 *.csv
 *.xlsx
 *.xls

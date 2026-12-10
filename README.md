@@ -18,10 +18,10 @@ Staffing recommendations are **rule-based**. The administrator view combines mat
 
 - **Backend:** Python, Flask 3.1.3, Flask-SQLAlchemy 3.1.1, SQLAlchemy 2.0.51.
 - **Authentication:** Flask-Login 0.6.3; account passwords use Werkzeug password hashing. Flask-Bcrypt 1.0.1 is retained from the original application, although the login workflow uses Werkzeug.
-- **Database:** MySQL through PyMySQL 1.2.0; SQLite is available for a local demonstration through `DATABASE_URL`.
+- **Database:** MySQL through PyMySQL 1.2.0 with RSA authentication support; SQLite is the independent local-demo default.
 - **Frontend:** Jinja templates, Bootstrap 5.3.3, Bootstrap Icons 1.11.3, Font Awesome 6.7.2, Chart.js, and custom CSS. Third-party frontend assets load from CDNs and require internet access.
 
-Direct Python dependencies are pinned in `requirements.txt` using the versions recovered from the original archive's environment metadata. Transitive dependencies are resolved by pip. There is no Node.js build step.
+Original direct Python dependencies are pinned in `requirements.txt` using versions recovered from the archive. Python-dotenv 1.2.4 was added for private local settings, and PyMySQL's RSA authentication extra is included. Transitive dependencies are resolved by pip. There is no Node.js build step.
 
 ## Project structure
 
@@ -29,7 +29,9 @@ Direct Python dependencies are pinned in `requirements.txt` using the versions r
 .
 ├── app.py                 # Application factory and blueprint registration
 ├── commands.py            # Database initialization and administrator setup
-├── config.py              # Environment-based configuration
+├── config.py              # Private local/environment configuration
+├── setup_local.py         # Interactive setup with a fresh local secret
+├── database/              # Empty MySQL schema and full structure documentation
 ├── decorators.py          # Role checks for HTML views
 ├── extensions.py          # Database, login, and bcrypt extensions
 ├── models/                # SQLAlchemy models and relationships
@@ -71,40 +73,32 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### 2. Configure a local database
-
-The application reads **process environment variables**. `.env.example` is a reference; copying it to `.env` alone does not load those settings.
-
-For a quick local SQLite demonstration, set these variables in the same terminal used to start Flask:
-
-```powershell
-# Windows PowerShell
-$env:SECRET_KEY = python -c "import secrets; print(secrets.token_hex(32))"
-$env:DATABASE_URL = "sqlite:///employee_portal.db"
-```
+### 2. Configure your own database
 
 ```sh
-# macOS / Linux
-export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
-export DATABASE_URL="sqlite:///employee_portal.db"
+python setup_local.py
 ```
 
-SQLite stores this file under Flask's ignored `instance/` directory. Keep the same secret for a persistent environment; generating a new one invalidates existing login sessions.
+Choose **1** for an empty SQLite demo on your computer, or **2** to enter the connection details for **your own MySQL database**. The helper generates a fresh random Flask secret and saves your settings to the Git-ignored `.env.local` file. Database passwords are entered privately and are not printed. Existing settings are never overwritten. The helper does not connect to or modify a database.
 
-For the original **MySQL** configuration, create an empty database and a dedicated local database user using your MySQL administration tool. Give that user the permissions needed to create and use the application's tables in that database. Leave `DATABASE_URL` unset and export the following settings using your own local credentials:
+The application automatically loads `.env.local`. Process environment variables take precedence, so clear old `DATABASE_URL` or `DB_*` variables if they conflict with your chosen settings. For manual configuration, copy `.env.example` to `.env.local`, generate your own secret, and fill in your own values.
+
+A fresh copy has **no connection to the author's database**. Without explicit database settings it uses its own `instance/portal-demo.db` SQLite file, which is excluded from Git. MySQL requires a host, database name, username, and password supplied by the person installing it; there are no built-in MySQL credentials or database names.
+
+For MySQL, first create an empty database and a dedicated database account on a server you control. Follow the [database setup guide](database/README.md) for permissions, table creation, and troubleshooting. The PyMySQL RSA authentication dependency is included for MySQL accounts that require it.
 
 | Variable | Purpose / default |
 | --- | --- |
-| `SECRET_KEY` | Required random Flask session signing secret; no built-in default. |
-| `DATABASE_URL` | Optional SQLAlchemy database URL; overrides all `DB_*` settings. |
-| `DB_USERNAME` | MySQL username; defaults to `employee_portal`. |
-| `DB_PASSWORD` | Your MySQL user's password; no password is bundled. |
-| `DB_HOST` | Defaults to `localhost`. |
-| `DB_PORT` | Defaults to `3306`. |
-| `DB_NAME` | Defaults to `employee_portal`. The database itself must already exist. |
+| `SECRET_KEY` | Required private session secret; generated by the setup helper. |
+| `DATABASE_URL` | Optional complete SQLAlchemy URL; overrides `DB_*` values. |
+| `DB_HOST` | Your MySQL hostname; no built-in host. |
+| `DB_USERNAME` | Your MySQL username; no built-in user. |
+| `DB_PASSWORD` | Your MySQL password; none is included. |
+| `DB_NAME` | Your MySQL database; it must already exist. |
+| `DB_PORT` | MySQL port; defaults to `3306` when configuring MySQL. |
 | `ENABLE_API` | Defaults to `false`; set to `true` to register the optional API. |
 
-With `DB_*` settings, SQLAlchemy handles special characters in credentials. If you supply a complete URL yourself, encode any reserved characters correctly. Never commit a real password, connection URL, `.env` file, or session secret.
+The `DB_*` configuration preserves special password characters without manual URL escaping. When setting a full `DATABASE_URL`, encode reserved characters in its credentials. Never share `.env.local`, employee records, or database dumps.
 
 ### 3. Initialize and create your administrator
 
@@ -151,7 +145,7 @@ python -m unittest discover -s tests -v
 python -m pip check
 ```
 
-The tests use an isolated in-memory SQLite database and temporary credentials. They cover initial setup, administrator creation, password hashing, login, role access, API gating, and template compilation. They do not validate all business workflows or replace a MySQL integration test.
+The tests use isolated SQLite databases and temporary credentials; MySQL configuration tests do not contact a server. They cover independent database configuration, literal password characters, safe settings creation, initial setup, administrator creation, password hashing, login, role access, API gating, and template compilation. They do not validate all business workflows or replace a MySQL integration test.
 
 ## Current limitations
 
@@ -170,3 +164,5 @@ For deployment, also configure HTTPS, secure cookies, an appropriate WSGI server
 The public source omits the bundled virtual environment, Python bytecode caches, the fixed-password hashing helper, and unused empty database/utility/JavaScript/registration placeholders. The original archive contained no populated database or employee export files.
 
 Hard-coded configuration credentials were replaced with environment variables. Database creation is now explicit, the first administrator is created locally, startup debug output and forced debug mode were removed, and the optional API has an administrator access check. The empty registration route now redirects to login. The original business features and templates are otherwise retained.
+
+The published project and its original public commit were checked for the source archive's credential values. Private local settings and populated databases are excluded. The database schema contains table definitions only, with no accounts, passwords, or employee records.
