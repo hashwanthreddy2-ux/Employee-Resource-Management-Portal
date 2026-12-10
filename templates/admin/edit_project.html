@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Project{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning text-dark">
+            <h3>Edit Project</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Project Code</label>
+                        <input type="text"
+                               name="project_code"
+                               class="form-control"
+                               value="{{ project.project_code }}"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Project Name</label>
+                        <input type="text"
+                               name="project_name"
+                               class="form-control"
+                               value="{{ project.project_name }}"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Client Name</label>
+                        <input type="text"
+                               name="client_name"
+                               class="form-control"
+                               value="{{ project.client_name }}"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Project Manager</label>
+                        <input type="text"
+                               name="project_manager"
+                               class="form-control"
+                               value="{{ project.project_manager }}">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Project Type</label>
+
+                        <select class="form-select"
+                                name="project_type">
+
+                            <option {% if project.project_type=="Web Application" %}selected{% endif %}>
+                                Web Application
+                            </option>
+
+                            <option {% if project.project_type=="Mobile Application" %}selected{% endif %}>
+                                Mobile Application
+                            </option>
+
+                            <option {% if project.project_type=="Desktop Application" %}selected{% endif %}>
+                                Desktop Application
+                            </option>
+
+                            <option {% if project.project_type=="Cloud" %}selected{% endif %}>
+                                Cloud
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Required Team Size</label>
+
+                        <input type="number"
+                               class="form-control"
+                               name="required_team_size"
+                               value="{{ project.required_team_size }}">
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Start Date</label>
+
+                        <input type="date"
+                               class="form-control"
+                               name="start_date"
+                               value="{{ project.start_date.strftime('%Y-%m-%d') if project.start_date else '' }}">
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">End Date</label>
+
+                        <input type="date"
+                               class="form-control"
+                               name="end_date"
+                               value="{{ project.end_date.strftime('%Y-%m-%d') if project.end_date else '' }}">
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Priority</label>
+
+                        <select class="form-select"
+                                name="priority">
+
+                            <option {% if project.priority=="Low" %}selected{% endif %}>Low</option>
+                            <option {% if project.priority=="Medium" %}selected{% endif %}>Medium</option>
+                            <option {% if project.priority=="High" %}selected{% endif %}>High</option>
+                            <option {% if project.priority=="Critical" %}selected{% endif %}>Critical</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Status</label>
+
+                        <select class="form-select"
+                                name="status">
+
+                            <option {% if project.status=="Planning" %}selected{% endif %}>Planning</option>
+                            <option {% if project.status=="Active" %}selected{% endif %}>Active</option>
+                            <option {% if project.status=="On Hold" %}selected{% endif %}>On Hold</option>
+                            <option {% if project.status=="Completed" %}selected{% endif %}>Completed</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-12 mb-3">
+
+                        <label class="form-label">Description</label>
+
+                        <textarea class="form-control"
+                                  rows="5"
+                                  name="description">{{ project.description }}</textarea>
+
+                    </div>
+
+                </div>
+
+                <button class="btn btn-success">
+
+                    Update Project
+
+                </button>
+
+                <a href="{{ url_for('project.projects') }}"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Resource Allocation</h2>
+
+        <a href="{{ url_for('resource_allocation.add_allocation') }}"
+           class="btn btn-primary">
+
+            + Allocate Resource
+
+        </a>
+
+    </div>
+
+    <table class="table table-bordered table-hover table-striped">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>Employee</th>
+                <th>Project</th>
+                <th>Role</th>
+                <th>Allocation %</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% if allocations %}
+
+            {% for allocation in allocations %}
+
+            <tr>
+
+                <td>
+
+                    {{ allocation.employee.employee_id }}
+
+                    <br>
+
+                    {{ allocation.employee.first_name }}
+                    {{ allocation.employee.last_name }}
+
+                </td>
+
+                <td>
+
+                    {{ allocation.project.project_name }}
+
+                </td>
+
+                <td>
+
+                    {{ allocation.role }}
+
+                </td>
+
+                <td>
+
+                    <span class="badge bg-primary">
+
+                        {{ allocation.allocation_percentage }}%
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    {{ allocation.allocation_start }}
+
+                </td>
+
+                <td>
+
+                    {{ allocation.allocation_end }}
+
+                </td>
+
+                <td>
+
+                    {% if allocation.status=="Allocated" %}
+
+                        <span class="badge bg-success">
+
+                            Allocated
+
+                        </span>
+
+                    {% elif allocation.status=="Completed" %}
+
+                        <span class="badge bg-dark">
+
+                            Completed
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-warning text-dark">
+
+                            Released
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+
+                <td colspan="7" class="text-center">
+
+                    No Resource Allocations Found
+
+                </td>
+
+            </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

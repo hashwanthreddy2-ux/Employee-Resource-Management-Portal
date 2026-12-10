@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-warning">
+
+<h4>Edit Employee Skill</h4>
+
+</div>
+
+<div class="card-body">
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label>Employee</label>
+
+<select name="employee_id" class="form-select">
+
+{% for emp in employees %}
+
+<option value="{{ emp.id }}"
+{% if emp.id == emp_skill.employee_id %}selected{% endif %}>
+
+{{ emp.employee_id }} - {{ emp.first_name }} {{ emp.last_name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Skill</label>
+
+<select name="skill_id" class="form-select">
+
+{% for skill in skills %}
+
+<option value="{{ skill.id }}"
+{% if skill.id == emp_skill.skill_id %}selected{% endif %}>
+
+{{ skill.skill_name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Proficiency</label>
+
+<select name="proficiency" class="form-select">
+
+{% for level in ["Beginner","Intermediate","Advanced","Expert"] %}
+
+<option
+{% if emp_skill.proficiency==level %}selected{% endif %}>
+
+{{ level }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Rating</label>
+
+<select name="skill_rating" class="form-select">
+
+{% for i in range(1,6) %}
+
+<option value="{{ i }}"
+{% if emp_skill.skill_rating==i %}selected{% endif %}>
+
+{{ i }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Certified</label>
+
+<select name="certified" class="form-select">
+
+<option
+{% if emp_skill.certified=="No" %}selected{% endif %}>
+No
+</option>
+
+<option
+{% if emp_skill.certified=="Yes" %}selected{% endif %}>
+Yes
+</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Experience</label>
+
+<input
+type="number"
+step="0.5"
+name="experience_years"
+value="{{ emp_skill.experience_years }}"
+class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>Last Used</label>
+
+<input
+type="date"
+name="last_used"
+value="{{ emp_skill.last_used }}"
+class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>Remarks</label>
+
+<textarea
+name="remarks"
+class="form-control">{{ emp_skill.remarks }}</textarea>
+
+</div>
+
+<div class="mb-3">
+
+<label>Status</label>
+
+<select name="status" class="form-select">
+
+<option
+{% if emp_skill.status=="Active" %}selected{% endif %}>
+Active
+</option>
+
+<option
+{% if emp_skill.status=="Inactive" %}selected{% endif %}>
+Inactive
+</option>
+
+</select>
+
+</div>
+
+<button class="btn btn-success">
+
+Update
+
+</button>
+
+<a
+href="{{ url_for('employee_skill.list_employee_skills') }}"
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

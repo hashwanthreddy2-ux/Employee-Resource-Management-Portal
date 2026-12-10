@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Edit Employee</h2>
+
+    <form method="POST">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <label>Employee ID</label>
+                <input type="text" class="form-control"
+                       name="employee_id"
+                       value="{{ employee.employee_id }}" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Status</label>
+                <select class="form-control" name="status">
+
+                    <option value="Active"
+                        {% if employee.status=="Active" %}selected{% endif %}>
+                        Active
+                    </option>
+
+                    <option value="Inactive"
+                        {% if employee.status=="Inactive" %}selected{% endif %}>
+                        Inactive
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>First Name</label>
+                <input type="text" class="form-control"
+                       name="first_name"
+                       value="{{ employee.first_name }}" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Last Name</label>
+                <input type="text" class="form-control"
+                       name="last_name"
+                       value="{{ employee.last_name }}" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Email</label>
+                <input type="email" class="form-control"
+                       name="email"
+                       value="{{ employee.email }}" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Phone</label>
+                <input type="text" class="form-control"
+                       name="phone"
+                       value="{{ employee.phone }}">
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Department</label>
+                                <select
+                    name="department"
+                    class="form-select">
+
+                    {% for department in departments %}
+
+                        <option
+                            value="{{ department.department_name }}"
+                            {% if employee.department == department.department_name %}
+                                selected
+                            {% endif %}>
+
+                            {{ department.department_name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Designation</label>
+                <input type="text" class="form-control"
+                       name="designation"
+                       value="{{ employee.designation }}">
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Salary</label>
+                <input type="number"
+                       class="form-control"
+                       name="salary"
+                       value="{{ employee.salary }}">
+            </div>
+
+        </div>
+
+        <button class="btn btn-success">
+            Update Employee
+        </button>
+
+        <a href="{{ url_for('admin.employees') }}"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container-fluid">
+
+    <h1 class="mb-4">Edit Leave Request</h1>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Employee</label>
+
+                        <select class="form-select" name="employee_id" required>
+
+                            {% for employee in employees %}
+
+                            <option
+                                value="{{ employee.id }}"
+                                {% if employee.id == leave.employee_id %}
+                                selected
+                                {% endif %}
+                            >
+
+                                {{ employee.employee_id }} -
+                                {{ employee.first_name }}
+                                {{ employee.last_name }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Leave Type</label>
+
+                        <select class="form-select" name="leave_type">
+
+                            <option value="Casual"
+                            {% if leave.leave_type=="Casual" %}selected{% endif %}>
+                            Casual
+                            </option>
+
+                            <option value="Sick"
+                            {% if leave.leave_type=="Sick" %}selected{% endif %}>
+                            Sick
+                            </option>
+
+                            <option value="Work From Home"
+                            {% if leave.leave_type=="Work From Home" %}selected{% endif %}>
+                            Work From Home
+                            </option>
+
+                            <option value="Vacation"
+                            {% if leave.leave_type=="Vacation" %}selected{% endif %}>
+                            Vacation
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Start Date</label>
+
+                        <input
+                            type="date"
+                            class="form-control"
+                            name="start_date"
+                            value="{{ leave.start_date }}"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">End Date</label>
+
+                        <input
+                            type="date"
+                            class="form-control"
+                            name="end_date"
+                            value="{{ leave.end_date }}"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Reason</label>
+
+                    <textarea
+                        class="form-control"
+                        rows="4"
+                        name="reason"
+                    >{{ leave.reason }}</textarea>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Status</label>
+
+                    <select class="form-select" name="status">
+
+                        <option value="Pending"
+                        {% if leave.status=="Pending" %}selected{% endif %}>
+                        Pending
+                        </option>
+
+                        <option value="Approved"
+                        {% if leave.status=="Approved" %}selected{% endif %}>
+                        Approved
+                        </option>
+
+                        <option value="Rejected"
+                        {% if leave.status=="Rejected" %}selected{% endif %}>
+                        Rejected
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button class="btn btn-primary">
+                    Update Leave
+                </button>
+
+                <a
+                    href="{{ url_for('admin.leave') }}"
+                    class="btn btn-secondary"
+                >
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container-fluid">
+
+    <div class="card shadow">
+
+        <div class="card-header">
+            <h3>Edit Department</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Department Code</label>
+
+                        <input
+                            type="text"
+                            name="department_code"
+                            class="form-control"
+                            value="{{ department.department_code }}"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Department Name</label>
+
+                        <input
+                            type="text"
+                            name="department_name"
+                            class="form-control"
+                            value="{{ department.department_name }}"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Department Head</label>
+
+                    <input
+                        type="text"
+                        name="department_head"
+                        class="form-control"
+                        value="{{ department.department_head }}">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Description</label>
+
+                    <textarea
+                        name="description"
+                        rows="4"
+                        class="form-control">{{ department.description }}</textarea>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">Status</label>
+
+                    <select
+                        name="status"
+                        class="form-select">
+
+                        <option value="Active"
+                            {% if department.status == "Active" %}selected{% endif %}>
+                            Active
+                        </option>
+
+                        <option value="Inactive"
+                            {% if department.status == "Inactive" %}selected{% endif %}>
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button class="btn btn-success">
+                    Update Department
+                </button>
+
+                <a href="{{ url_for('admin.departments') }}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Add Project Skill{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Add Required Skill</h3>
+        </div>
+
+        <div class="card-body">
+
+            <h5>{{ project.project_name }}</h5>
+            <p class="text-muted">
+                Project Code: {{ project.project_code }}
+            </p>
+
+            <form method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Skill
+                    </label>
+
+                    <select name="skill_id"
+                            class="form-select"
+                            required>
+
+                        <option value="">Select Skill</option>
+
+                        {% for skill in skills %}
+
+                        <option value="{{ skill.id }}">
+                            {{ skill.skill_name }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Minimum Rating
+                    </label>
+
+                    <select name="minimum_rating"
+                            class="form-select">
+
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3" selected>3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Mandatory
+                    </label>
+
+                    <select name="mandatory"
+                            class="form-select">
+
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+
+                    </select>
+
+                </div>
+
+                <button class="btn btn-success">
+
+                    Save Skill
+
+                </button>
+
+                <a href="{{ url_for('project_skill.project_skills',
+                                    project_id=project.id) }}"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

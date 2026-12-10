@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Project Required Skills{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <!-- Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2>{{ project.project_name }}</h2>
+
+            <p class="text-muted mb-0">
+                Project Code : <strong>{{ project.project_code }}</strong>
+            </p>
+
+        </div>
+
+        <div>
+
+            <a href="{{ url_for('project_skill.add_project_skill',
+                                project_id=project.id) }}"
+               class="btn btn-primary">
+
+                + Add Required Skill
+
+            </a>
+
+            <a href="{{ url_for('project.projects') }}"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Flash Messages -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+
+                    {{ message }}
+
+                    <button class="btn-close"
+                            data-bs-dismiss="alert"></button>
+
+                </div>
+
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Skills Table -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h5 class="mb-0">
+
+                Required Skills
+
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th style="width:8%">#</th>
+
+                        <th>Skill</th>
+
+                        <th style="width:20%">Minimum Rating</th>
+
+                        <th style="width:18%">Mandatory</th>
+
+                        <th style="width:18%">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% if skills %}
+
+                    {% for skill in skills %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ loop.index }}
+
+                        </td>
+
+                        <td>
+
+                            <strong>
+
+                                {{ skill.skill.skill_name }}
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-primary">
+
+                                {{ skill.minimum_rating }}/5
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {% if skill.mandatory=="Yes" %}
+
+                                <span class="badge bg-success">
+
+                                    Mandatory
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-secondary">
+
+                                    Optional
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a href="{{ url_for('project_skill.delete_project_skill',
+                                                 id=skill.id) }}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Remove this skill from the project?')">
+
+                                Remove
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="5" class="text-center text-muted">
+
+                            No required skills have been added to this project.
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

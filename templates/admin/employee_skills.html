@@ -1,0 +1,405 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <!-- Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Employee Skills</h2>
+
+        <a href="{{ url_for('employee_skill.add_employee_skill') }}"
+           class="btn btn-primary">
+
+            + Assign Skill
+
+        </a>
+
+    </div>
+
+    <!-- Search -->
+
+    <form method="GET"
+          action="{{ url_for('employee_skill.list_employee_skills') }}"
+          class="row g-2 mb-4">
+
+        <div class="col-md-8">
+
+            <input
+                type="text"
+                class="form-control"
+                name="search"
+                placeholder="Search Employee ID, Name, Department or Skill"
+                value="{{ search }}"
+            >
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary w-100">
+
+                🔍 Search
+
+            </button>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <a href="{{ url_for('employee_skill.list_employee_skills') }}"
+               class="btn btn-secondary w-100">
+
+                Reset
+
+            </a>
+
+        </div>
+
+    </form>
+
+    <!-- Flash Messages -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="alert alert-{{ category }}">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+    <!-- Table -->
+
+    <table class="table table-bordered table-hover table-striped">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>Employee ID</th>
+
+                <th>Employee Name</th>
+
+                <th>Department</th>
+
+                <th>Skill</th>
+
+                <th>Level</th>
+
+                <th>Rating</th>
+
+                <th>Certified</th>
+
+                <th>Experience</th>
+
+                <th>Last Used</th>
+
+                <th>Status</th>
+
+                <th style="width:170px;">Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% if employee_skills.items %}
+
+            {% for item in employee_skills.items %}
+
+            <tr>
+
+                <td>
+
+                    {{ item.employee.employee_id }}
+
+                </td>
+
+                <td>
+
+                    {{ item.employee.first_name }}
+                    {{ item.employee.last_name }}
+
+                </td>
+
+                <td>
+
+                    {{ item.employee.department }}
+
+                </td>
+
+                <td>
+
+                    {{ item.skill.skill_name }}
+
+                </td>
+
+                <!-- Proficiency -->
+
+                <td>
+
+                    {% if item.proficiency == "Expert" %}
+
+                        <span class="badge bg-success">
+
+                            {{ item.proficiency }}
+
+                        </span>
+
+                    {% elif item.proficiency == "Advanced" %}
+
+                        <span class="badge bg-primary">
+
+                            {{ item.proficiency }}
+
+                        </span>
+
+                    {% elif item.proficiency == "Intermediate" %}
+
+                        <span class="badge bg-warning text-dark">
+
+                            {{ item.proficiency }}
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-secondary">
+
+                            {{ item.proficiency }}
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <!-- Rating -->
+
+                <td>
+
+                    {% for i in range(item.skill_rating) %}
+                        ⭐
+                    {% endfor %}
+
+                </td>
+
+                <!-- Certified -->
+
+                <td>
+
+                    {% if item.certified == "Yes" %}
+
+                        <span class="badge bg-success">
+
+                            Certified
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-secondary">
+
+                            No
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <!-- Experience -->
+
+                <td>
+
+                    {{ item.experience_years }} Years
+
+                </td>
+
+                <!-- Last Used -->
+
+                <td>
+
+                    {% if item.last_used %}
+
+                        {{ item.last_used }}
+
+                    {% else %}
+
+                        -
+
+                    {% endif %}
+
+                </td>
+
+                <!-- Status -->
+
+                <td>
+
+                    {% if item.status == "Active" %}
+
+                        <span class="badge bg-success">
+
+                            Active
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-danger">
+
+                            Inactive
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <!-- Actions -->
+
+                <td>
+
+                    <a href="{{ url_for('employee_skill.edit_employee_skill', id=item.id) }}"
+                       class="btn btn-warning btn-sm">
+
+                        Edit
+
+                    </a>
+
+                    <a href="{{ url_for('employee_skill.delete_employee_skill', id=item.id) }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this skill assignment?');">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+
+                <td colspan="11" class="text-center">
+
+                    No Employee Skills Found.
+
+                </td>
+
+            </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+    <!-- Pagination -->
+
+    <nav>
+
+        <ul class="pagination justify-content-center">
+
+            {% if employee_skills.has_prev %}
+
+                <li class="page-item">
+
+                    <a class="page-link"
+                       href="{{ url_for('employee_skill.list_employee_skills',
+                                        page=employee_skills.prev_num,
+                                        search=search) }}">
+
+                        Previous
+
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+            {% for page_num in employee_skills.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+
+                {% if page_num %}
+
+                    {% if employee_skills.page == page_num %}
+
+                        <li class="page-item active">
+
+                            <span class="page-link">
+
+                                {{ page_num }}
+
+                            </span>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="page-item">
+
+                            <a class="page-link"
+                               href="{{ url_for('employee_skill.list_employee_skills',
+                                                page=page_num,
+                                                search=search) }}">
+
+                                {{ page_num }}
+
+                            </a>
+
+                        </li>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <li class="page-item disabled">
+
+                        <span class="page-link">...</span>
+
+                    </li>
+
+                {% endif %}
+
+            {% endfor %}
+
+            {% if employee_skills.has_next %}
+
+                <li class="page-item">
+
+                    <a class="page-link"
+                       href="{{ url_for('employee_skill.list_employee_skills',
+                                        page=employee_skills.next_num,
+                                        search=search) }}">
+
+                        Next
+
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+</div>
+
+{% endblock %}

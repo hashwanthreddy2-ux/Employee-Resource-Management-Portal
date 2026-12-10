@@ -1,0 +1,53 @@
+# Python environments and generated files
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local settings, credentials and keys
+.env
+.env.*
+!.env.example
+instance/
+config.local.py
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Databases, employee exports, uploads and logs
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sql
+*.sql.*
+*.csv
+*.xlsx
+*.xls
+*.log
+logs/
+backups/
+uploads/
+static/uploads/
+
+# Editors, OS files and archives
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.zip
+*.7z
+*.tar
+*.gz

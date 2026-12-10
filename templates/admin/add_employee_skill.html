@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4>Assign Skill</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">Employee</label>
+
+                    <select name="employee_id" class="form-select" required>
+
+                        <option value="">Select Employee</option>
+
+                        {% for emp in employees %}
+
+                        <option value="{{ emp.id }}">
+
+                            {{ emp.employee_id }} - {{ emp.first_name }} {{ emp.last_name }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Skill</label>
+
+                    <select name="skill_id" class="form-select" required>
+
+                        <option value="">Select Skill</option>
+
+                        {% for skill in skills %}
+
+                        <option value="{{ skill.id }}">
+
+                            {{ skill.skill_name }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Proficiency</label>
+
+                    <select name="proficiency" class="form-select">
+
+                        <option>Beginner</option>
+                        <option>Intermediate</option>
+                        <option>Advanced</option>
+                        <option>Expert</option>
+
+                    </select>
+
+                </div>
+                <div class="mb-3">
+
+                    <label class="form-label">Skill Rating</label>
+
+                    <select name="skill_rating" class="form-select">
+
+                        <option value="1">★☆☆☆☆</option>
+                        <option value="2">★★☆☆☆</option>
+                        <option value="3" selected>★★★☆☆</option>
+                        <option value="4">★★★★☆</option>
+                        <option value="5">★★★★★</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Certified</label>
+
+                    <select name="certified" class="form-select">
+
+                        <option>No</option>
+                        <option>Yes</option>
+
+                    </select>
+
+                </div>
+                <div class="mb-3">
+
+                    <label class="form-label">Experience (Years)</label>
+
+                    <input
+                        type="number"
+                        name="experience_years"
+                        step="0.5"
+                        min="0"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Last Used</label>
+
+                    <input
+                        type="date"
+                        name="last_used"
+                        class="form-control">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Remarks</label>
+
+                    <textarea
+                        name="remarks"
+                        class="form-control"
+                        rows="3"></textarea>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Status</label>
+
+                    <select name="status" class="form-select">
+
+                        <option>Active</option>
+                        <option>Inactive</option>
+
+                    </select>
+
+                </div>
+
+                <button class="btn btn-success">
+
+                    Save
+
+                </button>
+
+                <a href="{{ url_for('employee_skill.list_employee_skills') }}"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Leave Requests{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid mt-4">
+
+    <h2 class="mb-4">Team Leave Requests</h2>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-bordered align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>Employee</th>
+                            <th>Leave Type</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th width="180">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for leave in leave_requests %}
+
+                    <tr>
+
+                        <td>{{ leave.employee.full_name }}</td>
+
+                        <td>{{ leave.leave_type }}</td>
+
+                        <td>{{ leave.start_date }}</td>
+
+                        <td>{{ leave.end_date }}</td>
+
+                        <td>{{ leave.reason or "-" }}</td>
+
+                        <td>
+
+                            {% if leave.status == "Pending" %}
+                                <span class="badge bg-warning text-dark">
+                                    Pending
+                                </span>
+
+                            {% elif leave.status == "Approved" %}
+                                <span class="badge bg-success">
+                                    Approved
+                                </span>
+
+                            {% elif leave.status == "Rejected" %}
+                                <span class="badge bg-danger">
+                                    Rejected
+                                </span>
+
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    {{ leave.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+{% if leave.status == "Pending" %}
+
+    <a href="{{ url_for('manager.approve_leave', leave_id=leave.id) }}"
+       class="btn btn-success btn-sm">
+
+        Approve
+
+    </a>
+
+    <a href="{{ url_for('manager.reject_leave', leave_id=leave.id) }}"
+       class="btn btn-danger btn-sm">
+
+        Reject
+
+    </a>
+
+{% else %}
+
+    <span class="text-muted">
+
+        -
+
+    </span>
+
+{% endif %}
+
+</td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="6" class="text-center">
+
+                            No leave requests found.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

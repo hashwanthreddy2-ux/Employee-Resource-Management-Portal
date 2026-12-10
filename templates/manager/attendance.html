@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Team Attendance{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid mt-4">
+
+    <h2 class="mb-4">Team Attendance</h2>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-bordered align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Employee</th>
+                            <th>Date</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for record in attendance_records %}
+
+                    <tr>
+
+                        <td>{{ record.employee.employee_id }}</td>
+
+                        <td>{{ record.employee.full_name }}</td>
+
+                        <td>{{ record.date }}</td>
+
+                        <td>{{ record.check_in or "-" }}</td>
+
+                        <td>{{ record.check_out or "-" }}</td>
+
+                        <td>
+
+                            {% if record.status == "Present" %}
+                                <span class="badge bg-success">Present</span>
+
+                            {% elif record.status == "Absent" %}
+                                <span class="badge bg-danger">Absent</span>
+
+                            {% elif record.status == "Late" %}
+                                <span class="badge bg-warning text-dark">Late</span>
+
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    {{ record.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>{{ record.remarks or "-" }}</td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="7" class="text-center">
+
+                            No attendance records found.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

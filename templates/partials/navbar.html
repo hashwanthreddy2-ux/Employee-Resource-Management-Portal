@@ -1,0 +1,40 @@
+<nav class="topbar d-flex justify-content-between align-items-center">
+
+    <h3 class="mb-0">
+        Employee Resource Management System
+    </h3>
+
+    <div class="user d-flex align-items-center">
+
+        <i class="bi bi-person-circle me-2"></i>
+
+        <strong>
+
+            {% if current_user.is_authenticated %}
+
+                {% if current_user.employee %}
+
+                    {{ current_user.employee.first_name }}
+                    {{ current_user.employee.last_name }}
+
+                {% else %}
+
+                    {{ current_user.username }}
+
+                {% endif %}
+
+                <span class="badge bg-primary ms-2">
+                    {{ current_user.role }}
+                </span>
+
+            {% else %}
+
+                Guest
+
+            {% endif %}
+
+        </strong>
+
+    </div>
+
+</nav>

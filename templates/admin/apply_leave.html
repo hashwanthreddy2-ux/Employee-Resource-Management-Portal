@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container-fluid">
+
+    <h1 class="mb-4">Apply Leave</h1>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Employee</label>
+
+                        <select
+                            name="employee_id"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+                                Select Employee
+                            </option>
+
+                            {% for employee in employees %}
+
+                            <option value="{{ employee.id }}">
+                                {{ employee.employee_id }} -
+                                {{ employee.first_name }}
+                                {{ employee.last_name }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Leave Type
+                        </label>
+
+                        <select
+                            name="leave_type"
+                            class="form-select"
+                            required>
+
+                            <option>Casual Leave</option>
+                            <option>Sick Leave</option>
+                            <option>Earned Leave</option>
+                            <option>Maternity Leave</option>
+                            <option>Paternity Leave</option>
+                            <option>Work From Home</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Start Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="start_date"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            End Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="end_date"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Status
+                        </label>
+
+                        <select
+                            name="status"
+                            class="form-select">
+
+                            <option>Pending</option>
+                            <option>Approved</option>
+                            <option>Rejected</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-12 mb-3">
+
+                        <label class="form-label">
+                            Reason
+                        </label>
+
+                        <textarea
+                            name="reason"
+                            rows="4"
+                            class="form-control"></textarea>
+
+                    </div>
+
+                </div>
+
+                <button
+                    class="btn btn-primary">
+
+                    Save Leave
+
+                </button>
+
+                <a
+                    href="{{ url_for('admin.leave') }}"
+                    class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

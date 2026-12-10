@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Manager Projects{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">My Projects</h2>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <table class="table table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Code</th>
+
+                        <th>Project</th>
+
+                        <th>Client</th>
+
+                        <th>Priority</th>
+
+                        <th>Status</th>
+
+                        <th>Team</th>
+
+                        <th>Utilization</th>
+
+                        <th>Total Allocation</th>
+
+                        <th></th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for item in project_data %}
+
+                    <tr>
+
+                        <td>{{ item.project.project_code }}</td>
+
+                        <td>{{ item.project.project_name }}</td>
+
+                        <td>{{ item.project.client_name }}</td>
+
+                        <td>{{ item.project.priority }}</td>
+
+                        <td>{{ item.project.status }}</td>
+
+                        <td>
+
+                            {{ item.team_size }}/{{ item.project.required_team_size }}
+
+                        </td>
+
+                        <td>
+
+                            {{ item.utilization }}%
+
+                        </td>
+
+                        <td>
+
+                            {{ item.allocation }}%
+
+                        </td>
+
+                        <td>
+
+                            <a class="btn btn-primary btn-sm"
+                               href="{{ url_for('manager.project_details', project_id=item.project.id) }}">
+
+                                View
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock body %}

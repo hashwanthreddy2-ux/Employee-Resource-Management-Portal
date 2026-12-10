@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}Employee Profile{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid mt-4">
+
+<div class="d-flex justify-content-between">
+
+<h2>{{ employee.full_name }}</h2>
+
+<a href="{{ url_for('manager.team_members') }}"
+class="btn btn-secondary">
+
+Back
+
+</a>
+
+</div>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="card shadow mb-3">
+
+<div class="card-header bg-primary text-white">
+
+Basic Information
+
+</div>
+
+<div class="card-body">
+
+<p><strong>Employee ID:</strong> {{ employee.employee_id }}</p>
+
+<p><strong>Department:</strong> {{ employee.department }}</p>
+
+<p><strong>Designation:</strong> {{ employee.designation }}</p>
+
+<p><strong>Email:</strong> {{ employee.email }}</p>
+
+<p><strong>Phone:</strong> {{ employee.phone }}</p>
+
+<p><strong>Status:</strong> {{ employee.status }}</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="card shadow mb-3">
+
+<div class="card-header bg-success text-white">
+
+Workload
+
+</div>
+
+<div class="card-body">
+
+<h4>{{ total_allocation }}%</h4>
+
+<p>{{ availability }}</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card shadow mb-4">
+
+<div class="card-header bg-info text-white">
+
+Skills
+
+</div>
+
+<div class="card-body">
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>Skill</th>
+
+<th>Rating</th>
+
+<th>Experience</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for skill in skills %}
+
+<tr>
+
+<td>{{ skill.skill.skill_name }}</td>
+
+<td>{{ skill.rating }}</td>
+
+<td>{{ skill.experience_years }} Years</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="card shadow mb-4">
+
+<div class="card-header bg-warning">
+
+Project Allocation
+
+</div>
+
+<div class="card-body">
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>Project</th>
+
+<th>Allocation %</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for allocation in allocations %}
+
+<tr>
+
+<td>{{ allocation.project.project_name }}</td>
+
+<td>{{ allocation.allocation_percentage }}%</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="card shadow">
+
+<div class="card-header bg-danger text-white">
+
+Leave History
+
+</div>
+
+<div class="card-body">
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>Type</th>
+
+<th>Start</th>
+
+<th>End</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for leave in leaves %}
+
+<tr>
+
+<td>{{ leave.leave_type }}</td>
+
+<td>{{ leave.start_date }}</td>
+
+<td>{{ leave.end_date }}</td>
+
+<td>{{ leave.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

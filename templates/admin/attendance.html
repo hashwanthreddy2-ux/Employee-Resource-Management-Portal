@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1>Attendance Management</h1>
+
+        <a href="{{ url_for('admin.mark_attendance') }}"
+           class="btn btn-primary">
+            + Mark Attendance
+        </a>
+
+    </div>
+
+    <!-- Search -->
+
+    <form method="GET" class="row mb-4">
+
+        <div class="col-md-5">
+
+            <input
+                type="text"
+                class="form-control"
+                name="search"
+                placeholder="Search Employee ID or Name"
+                value="{{ search }}"
+            >
+
+        </div>
+
+        <div class="col-md-3">
+
+            <input
+                type="date"
+                class="form-control"
+                name="date"
+                value="{{ date }}"
+            >
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary w-100">
+                🔍 Search
+            </button>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <a href="{{ url_for('admin.attendance') }}"
+               class="btn btn-secondary w-100">
+                Reset
+            </a>
+
+        </div>
+
+    </form>
+
+    <!-- Attendance Table -->
+
+    <div class="card shadow">
+
+        <div class="card-body p-0">
+
+            <table class="table table-striped table-hover mb-0">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Employee ID</th>
+                        <th>Employee Name</th>
+                        <th>Date</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for record in attendance.items %}
+
+                    <tr>
+
+                        <td>{{ record.employee.employee_id }}</td>
+
+                        <td>
+                            {{ record.employee.first_name }}
+                            {{ record.employee.last_name }}
+                        </td>
+
+                        <td>
+                            {{ record.date.strftime("%d-%m-%Y") }}
+                        </td>
+
+                        <td>
+                            {% if record.check_in %}
+                                {{ record.check_in }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if record.check_out %}
+                                {{ record.check_out }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            {% if record.status == "Present" %}
+
+                                <span class="badge bg-success">
+                                    Present
+                                </span>
+
+                            {% elif record.status == "Late" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Late
+                                </span>
+
+                            {% elif record.status == "Half Day" %}
+
+                                <span class="badge bg-info text-dark">
+                                    Half Day
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+                                    Absent
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if record.remarks %}
+                                {{ record.remarks }}
+                            {% else %}
+                                -
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="7" class="text-center py-4">
+                            No attendance records found.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Pagination -->
+
+    <nav class="mt-4">
+
+        <ul class="pagination justify-content-center">
+
+            {% if attendance.has_prev %}
+
+                <li class="page-item">
+
+                    <a class="page-link"
+                       href="{{ url_for('admin.attendance',
+                                        page=attendance.prev_num,
+                                        search=search,
+                                        date=date) }}">
+                        Previous
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+            {% for page in attendance.iter_pages() %}
+
+                {% if page %}
+
+                    <li class="page-item {% if page == attendance.page %}active{% endif %}">
+
+                        <a class="page-link"
+                           href="{{ url_for('admin.attendance',
+                                            page=page,
+                                            search=search,
+                                            date=date) }}">
+                            {{ page }}
+                        </a>
+
+                    </li>
+
+                {% endif %}
+
+            {% endfor %}
+
+            {% if attendance.has_next %}
+
+                <li class="page-item">
+
+                    <a class="page-link"
+                       href="{{ url_for('admin.attendance',
+                                        page=attendance.next_num,
+                                        search=search,
+                                        date=date) }}">
+                        Next
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+</div>
+
+{% endblock %}

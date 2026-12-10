@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}My Projects{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">My Projects</h3>
+        </div>
+
+        <div class="card-body">
+
+            {% if projects %}
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Project Code</th>
+                        <th>Project Name</th>
+                        <th>Client</th>
+                        <th>Role</th>
+                        <th>Allocation</th>
+                        <th>Manager</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for allocation in projects %}
+
+                <tr>
+
+                    <td>{{ allocation.project.project_code }}</td>
+
+                    <td>{{ allocation.project.project_name }}</td>
+
+                    <td>{{ allocation.project.client_name }}</td>
+
+                    <td>{{ allocation.role }}</td>
+
+                    <td>{{ allocation.allocation_percentage }}%</td>
+
+                    <td>{{ allocation.project.project_manager }}</td>
+
+                    <td>
+
+                        {% if allocation.project.priority == "High" %}
+                            <span class="badge bg-danger">
+                                {{ allocation.project.priority }}
+                            </span>
+
+                        {% elif allocation.project.priority == "Medium" %}
+                            <span class="badge bg-warning text-dark">
+                                {{ allocation.project.priority }}
+                            </span>
+
+                        {% else %}
+                            <span class="badge bg-success">
+                                {{ allocation.project.priority }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if allocation.status == "Allocated" %}
+                            <span class="badge bg-success">
+                                {{ allocation.status }}
+                            </span>
+                        {% else %}
+                            <span class="badge bg-secondary">
+                                {{ allocation.status }}
+                            </span>
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="alert alert-info">
+                No projects have been assigned to you.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

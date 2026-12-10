@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+
+{% block title %}Allocate Employee{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <!-- Recommended Employees -->
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-info text-white">
+
+            <h4 class="mb-0">
+                ⭐ Recommended Employees
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if recommendations %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-bordered align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Rank</th>
+                            <th>Employee</th>
+                            <th>Skill Match</th>
+                            <th>Avg Rating</th>
+                            <th>Current Allocation</th>
+                            <th>Recommendation Score</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for rec in recommendations %}
+
+                        <tr>
+
+                            <td class="text-center">
+
+                                {% if loop.index == 1 %}
+                                    🥇
+                                {% elif loop.index == 2 %}
+                                    🥈
+                                {% elif loop.index == 3 %}
+                                    🥉
+                                {% else %}
+                                    {{ loop.index }}
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <strong>{{ rec.employee.full_name }}</strong><br>
+
+                                <small class="text-muted">
+                                    {{ rec.employee.employee_id }}
+                                </small>
+
+                            </td>
+
+                            <td>
+
+                                {{ rec.matched }}/{{ rec.required }}
+
+                            </td>
+
+                            <td>
+
+                                {{ rec.rating }}/5
+
+                            </td>
+
+                            <td>
+
+                                {{ rec.allocation }}%
+
+                            </td>
+
+                            <td>
+
+    <span class="badge bg-success fs-6">
+
+        {{ rec.score }}
+
+    </span>
+
+</td>
+
+<td>
+
+    <span class="badge bg-{{ rec.badge }}">
+
+        {{ rec.status }}
+
+    </span>
+
+</td>
+
+<td>
+
+    <button
+        type="button"
+        class="btn btn-primary btn-sm allocate-btn"
+        data-id="{{ rec.employee.id }}"
+        data-name="{{ rec.employee.employee_id }} - {{ rec.employee.full_name }}">
+
+        Allocate
+
+    </button>
+
+</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <p class="text-muted mb-0">
+
+                No recommendations available.
+
+            </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Allocation Form -->
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h4 class="mb-0">
+
+                Allocate Employee
+
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <h5>{{ project.project_name }}</h5>
+
+            <p class="text-muted">
+
+                {{ project.project_code }}
+
+            </p>
+
+            <form method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Employee
+
+                    </label>
+
+                    <select
+                        name="employee_id"
+                        class="form-select"
+                        required>
+
+                        <option value="">
+
+                            Select Employee
+
+                        </option>
+
+                        {% for emp in team_members %}
+
+                        <option value="{{ emp.id }}">
+
+                            {{ emp.employee_id }} - {{ emp.full_name }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Role in Project
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="role"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Allocation %
+
+                    </label>
+
+                    <input
+                        type="number"
+                        min="1"
+                        max="100"
+                        class="form-control"
+                        name="allocation_percentage"
+                        required>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Start Date
+
+                        </label>
+
+                        <input
+                            type="date"
+                            class="form-control"
+                            name="allocation_start">
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            End Date
+
+                        </label>
+
+                        <input
+                            type="date"
+                            class="form-control"
+                            name="allocation_end">
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <button
+                    type="submit"
+                    class="btn btn-success">
+
+                    Save Allocation
+
+                </button>
+
+                <a
+                    href="{{ url_for('manager.project_details',
+                                     project_id=project.id) }}"
+                    class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.querySelectorAll(".allocate-btn").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        let employeeId = this.dataset.id;
+
+        let dropdown = document.querySelector("select[name='employee_id']");
+
+        dropdown.value = employeeId;
+
+        dropdown.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        dropdown.focus();
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

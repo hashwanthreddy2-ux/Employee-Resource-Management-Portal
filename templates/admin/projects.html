@@ -1,0 +1,394 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <!-- Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Projects</h2>
+
+        <a href="{{ url_for('project.add_project') }}"
+           class="btn btn-primary">
+
+            + Add Project
+
+        </a>
+
+    </div>
+
+    <!-- Search -->
+
+    <form method="GET"
+          action="{{ url_for('project.projects') }}"
+          class="row g-2 mb-4">
+
+        <div class="col-md-8">
+
+            <input
+                type="text"
+                class="form-control"
+                name="search"
+                placeholder="Search Project Code, Name, Client or Manager"
+                value="{{ search }}">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary w-100">
+
+                🔍 Search
+
+            </button>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <a href="{{ url_for('project.projects') }}"
+               class="btn btn-secondary w-100">
+
+                Reset
+
+            </a>
+
+        </div>
+
+    </form>
+
+    <!-- Flash Messages -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="alert alert-{{ category }}">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+    <!-- Projects Table -->
+
+    <table class="table table-bordered table-hover table-striped">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>Code</th>
+
+                <th>Project</th>
+
+                <th>Client</th>
+
+                <th>Type</th>
+
+                <th>Manager</th>
+
+                <th>Required Team</th>
+
+                <th>Allocated</th>
+
+                <th>Priority</th>
+
+                <th>Status</th>
+
+                <th>Duration</th>
+
+                <th style="width:260px;">Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% if projects.items %}
+
+            {% for project in projects.items %}
+
+            <tr>
+
+                <td>
+
+                    {{ project.project_code }}
+
+                </td>
+
+                <td>
+
+                    <strong>{{ project.project_name }}</strong>
+
+                </td>
+
+                <td>
+
+                    {{ project.client_name }}
+
+                </td>
+
+                <td>
+
+                    {{ project.project_type }}
+
+                </td>
+
+                <td>
+
+                    {{ project.project_manager }}
+
+                </td>
+
+                <td>
+
+                    {{ project.required_team_size }}
+
+                </td>
+
+                <td>
+
+                    {{ project.current_team_size }}
+
+                </td>
+
+                <td>
+
+                    {% if project.priority=="Critical" %}
+
+                        <span class="badge bg-danger">
+
+                            {{ project.priority }}
+
+                        </span>
+
+                    {% elif project.priority=="High" %}
+
+                        <span class="badge bg-warning text-dark">
+
+                            {{ project.priority }}
+
+                        </span>
+
+                    {% elif project.priority=="Medium" %}
+
+                        <span class="badge bg-primary">
+
+                            {{ project.priority }}
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-secondary">
+
+                            {{ project.priority }}
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if project.status=="Active" %}
+
+                        <span class="badge bg-success">
+
+                            Active
+
+                        </span>
+
+                    {% elif project.status=="Planning" %}
+
+                        <span class="badge bg-info text-dark">
+
+                            Planning
+
+                        </span>
+
+                    {% elif project.status=="Completed" %}
+
+                        <span class="badge bg-dark">
+
+                            Completed
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-warning text-dark">
+
+                            On Hold
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {{ project.start_date }}
+
+                    <br>
+
+                    {{ project.end_date }}
+
+                </td>
+
+                <td>
+
+                    <a href="{{ url_for('project.edit_project', id=project.id) }}"
+                       class="btn btn-warning btn-sm">
+
+                        Edit
+
+                    </a>
+
+                    <a href="{{ url_for('project_skill.project_skills', project_id=project.id) }}"
+                       class="btn btn-info btn-sm">
+
+                        Skills
+
+                    </a>
+
+                    <a href="{{ url_for('project.delete_project', id=project.id) }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this project?');">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+
+                <td colspan="11" class="text-center">
+
+                    No Projects Found.
+
+                </td>
+
+            </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+    <!-- Pagination -->
+
+    <nav>
+
+        <ul class="pagination justify-content-center">
+
+            {% if projects.has_prev %}
+
+                <li class="page-item">
+
+                    <a class="page-link"
+                       href="{{ url_for('project.projects',
+                                        page=projects.prev_num,
+                                        search=search) }}">
+
+                        Previous
+
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+            {% for page_num in projects.iter_pages(left_edge=1,right_edge=1,left_current=2,right_current=2) %}
+
+                {% if page_num %}
+
+                    {% if page_num==projects.page %}
+
+                        <li class="page-item active">
+
+                            <span class="page-link">
+
+                                {{ page_num }}
+
+                            </span>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="page-item">
+
+                            <a class="page-link"
+                               href="{{ url_for('project.projects',
+                                                page=page_num,
+                                                search=search) }}">
+
+                                {{ page_num }}
+
+                            </a>
+
+                        </li>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <li class="page-item disabled">
+
+                        <span class="page-link">
+
+                            ...
+
+                        </span>
+
+                    </li>
+
+                {% endif %}
+
+            {% endfor %}
+
+            {% if projects.has_next %}
+
+                <li class="page-item">
+
+                    <a class="page-link"
+                       href="{{ url_for('project.projects',
+                                        page=projects.next_num,
+                                        search=search) }}">
+
+                        Next
+
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+</div>
+
+{% endblock %}

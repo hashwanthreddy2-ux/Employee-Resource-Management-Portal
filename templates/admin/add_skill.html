@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Add Skill</h2>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">Skill Name</label>
+            <input type="text"
+                   class="form-control"
+                   name="skill_name"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+
+            <select class="form-select"
+                    name="category"
+                    required>
+
+                <option value="">Select Category</option>
+
+                <option>Programming</option>
+                <option>Database</option>
+                <option>Cloud</option>
+                <option>Frontend</option>
+                <option>Backend</option>
+                <option>DevOps</option>
+                <option>Testing</option>
+                <option>AI / ML</option>
+                <option>Networking</option>
+                <option>Others</option>
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">Description</label>
+
+            <textarea
+                class="form-control"
+                rows="4"
+                name="description"></textarea>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">Status</label>
+
+            <select
+                class="form-select"
+                name="status">
+
+                <option selected>Active</option>
+                <option>Inactive</option>
+
+            </select>
+
+        </div>
+
+        <button class="btn btn-success">
+
+            Save Skill
+
+        </button>
+
+        <a href="{{ url_for('skill.list_skills') }}"
+           class="btn btn-secondary">
+
+            Cancel
+
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,450 @@
+{% extends "base.html" %}
+
+{% block title %}Project Details{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid mt-4">
+
+    <!-- Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2>{{ project.project_name }}</h2>
+
+            <p class="text-muted mb-0">
+
+                {{ project.project_code }} |
+                {{ project.client_name }}
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <a href="{{ url_for('manager.allocate_employee',
+                                project_id=project.id) }}"
+               class="btn btn-success">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                Allocate Employee
+
+            </a>
+
+{#            <a href="{{ url_for('manager.smart_recommendation',
+                                project_id=project.id) }}"
+               class="btn btn-info text-white">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+                Smart Recommendation
+
+            </a>
+#}
+            <a href="{{ url_for('manager.projects') }}"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h6>Required Team</h6>
+
+                    <h3>{{ project.required_team_size }}</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h6>Current Team</h6>
+
+                    <h3>{{ current_team_size }}</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h6>Vacancies</h6>
+
+                    <h3>{{ open_positions }}</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h6>Project Health</h6>
+
+                    <span class="badge bg-{{ badge }} fs-6">
+
+                        {{ health }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Utilization -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-info text-white">
+
+            Team Utilization
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between mb-2">
+
+                <strong>{{ utilization }}%</strong>
+
+                <span>
+
+                    {{ current_team_size }}/{{ project.required_team_size }}
+                    Employees
+
+                </span>
+
+            </div>
+
+            <div class="progress" style="height:24px;">
+
+                <div class="progress-bar
+                    {% if utilization < 50 %}
+                        bg-danger
+                    {% elif utilization < 80 %}
+                        bg-warning
+                    {% else %}
+                        bg-success
+                    {% endif %}"
+
+                    style="width:{{ utilization }}%;">
+
+                    {{ utilization }}%
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Project Information -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            Project Information
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <p><strong>Project Code :</strong> {{ project.project_code }}</p>
+
+                    <p><strong>Project Name :</strong> {{ project.project_name }}</p>
+
+                    <p><strong>Client :</strong> {{ project.client_name }}</p>
+
+                    <p><strong>Manager :</strong> {{ project.project_manager }}</p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p>
+
+                        <strong>Priority :</strong>
+
+                        <span class="badge bg-warning text-dark">
+
+                            {{ project.priority }}
+
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Status :</strong>
+
+                        <span class="badge bg-success">
+
+                            {{ project.status }}
+
+                        </span>
+
+                    </p>
+
+                    <p><strong>Start :</strong> {{ project.start_date }}</p>
+
+                    <p><strong>End :</strong> {{ project.end_date }}</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Required Skills -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-dark text-white">
+
+            Required Skills
+
+        </div>
+
+        <div class="card-body">
+
+            {% if project.required_skills %}
+
+                <div class="row">
+
+                    {% for skill in project.required_skills %}
+
+                    <div class="col-md-4 mb-3">
+
+                        <div class="border rounded p-3">
+
+                            <h6>
+
+                                {{ skill.skill.skill_name }}
+
+                            </h6>
+
+                            <span class="badge bg-primary">
+
+                                Rating {{ skill.minimum_rating }}/5
+
+                            </span>
+
+                            {% if skill.mandatory=="Yes" %}
+
+                                <span class="badge bg-success">
+
+                                    Mandatory
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-secondary">
+
+                                    Optional
+
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="text-muted">
+
+                    No required skills added.
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- Assigned Employees -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            Assigned Employees
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Employee</th>
+
+                            <th>Role</th>
+
+                            <th>Allocation</th>
+
+                            <th>Status</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% if allocations %}
+
+                        {% for allocation in allocations %}
+
+                        <tr>
+
+                            <td>
+
+                                <strong>
+
+                                    {{ allocation.employee.employee_id }}
+
+                                </strong>
+
+                                <br>
+
+                                {{ allocation.employee.full_name }}
+
+                            </td>
+
+                            <td>
+
+                                {{ allocation.role }}
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-primary">
+
+                                    {{ allocation.allocation_percentage }}%
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+
+                                    {{ allocation.status }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <a href="{{ url_for('manager.release_employee',
+                                                     allocation_id=allocation.id) }}"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Release this employee from the project?')">
+
+                                    Release
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="5"
+                                class="text-center">
+
+                                No employees allocated.
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

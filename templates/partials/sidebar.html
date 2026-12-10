@@ -1,0 +1,186 @@
+<div class="sidebar">
+
+    <div class="logo">
+        ERMS
+    </div>
+
+    <ul>
+
+        <!-- ================= ADMIN ================= -->
+
+        {% if current_user.role == "Admin" %}
+
+        <li>
+            <a href="{{ url_for('admin.dashboard') }}">
+                <i class="bi bi-speedometer2"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.employees') }}">
+                <i class="bi bi-people"></i>
+                Employees
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.departments') }}">
+                <i class="bi bi-building"></i>
+                Departments
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.attendance') }}">
+                <i class="bi bi-calendar-check"></i>
+                Attendance
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.leave') }}">
+                <i class="bi bi-calendar-x"></i>
+                Leave
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('skill.list_skills') }}">
+                <i class="bi bi-tools"></i>
+                Skills
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('employee_skill.list_employee_skills') }}">
+                <i class="bi bi-person-workspace"></i>
+                Employee Skills
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('project.projects') }}">
+                <i class="bi bi-kanban"></i>
+                Projects
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('resource_allocation.allocations') }}">
+                <i class="bi bi-diagram-3"></i>
+                Resource Allocation
+            </a>
+        </li>
+
+
+
+{% endif %}
+<!-- ================= MANAGER ================= -->
+
+{% if current_user.role == "Manager" %}
+
+<li>
+    <a href="{{ url_for('manager.dashboard') }}">
+        <i class="bi bi-speedometer2"></i>
+        Dashboard
+    </a>
+</li>
+
+<li>
+    <a href="{{ url_for('manager.team_members') }}">
+        <i class="bi bi-people"></i>
+        Team Members
+    </a>
+</li>
+
+<li>
+    <a href="{{ url_for('manager.my_attendance') }}">
+        <i class="bi bi-person-check"></i>
+        My Attendance
+    </a>
+</li>
+
+<li>
+    <a href="{{ url_for('manager.attendance') }}">
+        <i class="bi bi-calendar-check"></i>
+        Team Attendance
+    </a>
+</li>
+
+<li>
+    <a href="{{ url_for('manager.leave_requests') }}">
+        <i class="bi bi-calendar-x"></i>
+        Leave Requests
+    </a>
+</li>
+
+<li>
+    <a href="{{ url_for('manager.projects') }}">
+        <i class="bi bi-kanban"></i>
+        Projects
+    </a>
+</li>
+
+{% endif %}
+
+<!-- ================= EMPLOYEE ================= -->
+
+{% if current_user.role == "Employee" %}
+
+<li>
+    <a href="{{ url_for('employee.dashboard') }}">
+        <i class="bi bi-speedometer2"></i>
+        Dashboard
+    </a>
+</li>
+
+<li>
+    <a href="{{ url_for('employee.profile') }}">
+        <i class="bi bi-person"></i>
+        My Profile
+    </a>
+</li>
+
+<li>
+    <a href="{{ url_for('employee.skills') }}">
+        <i class="bi bi-tools"></i>
+        My Skills
+    </a>
+</li>
+
+<li>
+    <a href="{{ url_for('employee.attendance') }}">
+        <i class="bi bi-calendar-check"></i>
+        My Attendance
+    </a>
+</li>
+
+<li>
+    <a href="{{ url_for('employee.leave') }}">
+        <i class="bi bi-calendar-x"></i>
+        My Leave
+    </a>
+</li>
+
+<li>
+    <a href="{{ url_for('employee.projects') }}">
+        <i class="bi bi-kanban"></i>
+        My Projects
+    </a>
+</li>
+
+{% endif %}
+
+        <!-- ================= LOGOUT ================= -->
+
+        <li>
+            <a href="{{ url_for('auth.logout') }}">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>

@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Smart Resource Recommendation</h2>
+
+    <!-- Select Project -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            Select Project
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="GET">
+
+                <div class="row">
+
+                    <div class="col-md-9">
+
+                        <select
+                            name="project_id"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+                                Select Project
+                            </option>
+
+                            {% for project in projects %}
+
+                            <option
+                                value="{{ project.id }}"
+                                {% if selected_project and project.id==selected_project.id %}selected{% endif %}>
+
+                                {{ project.project_code }}
+                                -
+                                {{ project.project_name }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <button
+                            class="btn btn-primary w-100">
+
+                            Recommend
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% if selected_project %}
+
+    <!-- Project Details -->
+
+    <div class="card mb-4">
+
+        <div class="card-header bg-dark text-white">
+
+            Selected Project
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <strong>Project</strong>
+
+                    <br>
+
+                    {{ selected_project.project_name }}
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <strong>Client</strong>
+
+                    <br>
+
+                    {{ selected_project.client_name }}
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <strong>Priority</strong>
+
+                    <br>
+
+                    {{ selected_project.priority }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recommendations -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            Recommended Employees
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Rank</th>
+
+                        <th>Employee</th>
+
+                        <th>Department</th>
+
+                        <th>Availability</th>
+
+                        <th>Matched Skills</th>
+                        <th>Availability</th>
+                        <th>Score</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for item in recommendations %}
+
+                <tr>
+
+                    <td>
+
+                        {{ loop.index }}
+
+                    </td>
+
+                    <td>
+
+                        {{ item.employee.employee_id }}
+
+                        <br>
+
+                        {{ item.employee.first_name }}
+
+                        {{ item.employee.last_name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ item.employee.department }}
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-info">
+
+                            {{ item.availability }}%
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {{ item.matched }}
+
+                    </td>
+
+                    <td>
+
+                        <strong>
+
+                            {{ item.score }}
+
+                        </strong>
+
+                    </td>
+
+                    <td>
+
+                        {% if loop.index==1 %}
+
+                        <span class="badge bg-success">
+
+                            ⭐ Best Match
+
+                        </span>
+
+                        {% elif loop.index<=3 %}
+
+                        <span class="badge bg-primary">
+
+                            Good Match
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-secondary">
+
+                            Suitable
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

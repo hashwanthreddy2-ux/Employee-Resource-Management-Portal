@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Team Members{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid mt-4">
+
+<h2 class="mb-4">Team Members</h2>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+
+        <form method="GET">
+
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Search Name / Employee ID"
+                        value="{{ search }}">
+                </div>
+
+                <div class="col-md-2">
+                    <select name="department" class="form-select">
+
+                        <option value="">Department</option>
+
+                        {% for dept in departments %}
+
+                        <option value="{{ dept }}"
+                            {% if department==dept %}selected{% endif %}>
+                            {{ dept }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <select name="designation" class="form-select">
+
+                        <option value="">Designation</option>
+
+                        {% for des in designations %}
+
+                        <option value="{{ des }}"
+                            {% if designation==des %}selected{% endif %}>
+                            {{ des }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+
+                    <select name="status" class="form-select">
+
+                        <option value="">Status</option>
+
+                        <option value="Active"
+                            {% if status=="Active" %}selected{% endif %}>
+                            Active
+                        </option>
+
+                        <option value="Inactive"
+                            {% if status=="Inactive" %}selected{% endif %}>
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-3 d-flex">
+
+                    <button class="btn btn-primary me-2">
+                        Search
+                    </button>
+
+                    <a href="{{ url_for('manager.team_members') }}"
+                       class="btn btn-secondary">
+                        Reset
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Employee ID</th>
+<th>Name</th>
+<th>Department</th>
+<th>Designation</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for emp in team_members %}
+
+<tr>
+
+<td>{{ emp.employee_id }}</td>
+
+<td>{{ emp.full_name }}</td>
+
+<td>{{ emp.department }}</td>
+
+<td>{{ emp.designation }}</td>
+
+<td>
+
+{% if emp.status == "Active" %}
+
+<span class="badge bg-success">
+    {{ emp.status }}
+</span>
+
+{% else %}
+
+<span class="badge bg-secondary">
+    {{ emp.status }}
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a
+href="{{ url_for('manager.employee_profile', employee_id=emp.id) }}"
+class="btn btn-primary btn-sm">
+
+View
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

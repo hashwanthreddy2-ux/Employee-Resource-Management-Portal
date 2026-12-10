@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+<h2>Edit Skill</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label>Skill Name</label>
+
+<input
+type="text"
+class="form-control"
+name="skill_name"
+value="{{ skill.skill_name }}"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Category</label>
+
+<input
+type="text"
+class="form-control"
+name="category"
+value="{{ skill.category }}"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Description</label>
+
+<textarea
+class="form-control"
+name="description"
+rows="4">{{ skill.description }}</textarea>
+
+</div>
+
+<div class="mb-3">
+
+<label>Status</label>
+
+<select
+class="form-select"
+name="status">
+
+<option
+value="Active"
+{% if skill.status=="Active" %}selected{% endif %}>
+Active
+</option>
+
+<option
+value="Inactive"
+{% if skill.status=="Inactive" %}selected{% endif %}>
+Inactive
+</option>
+
+</select>
+
+</div>
+
+<button class="btn btn-primary">
+
+Update Skill
+
+</button>
+
+<a href="{{ url_for('skill.list_skills') }}"
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+{% endblock %}

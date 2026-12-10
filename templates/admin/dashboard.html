@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container-fluid">
+
+    <h1 class="mb-4">Admin Dashboard</h1>
+
+    <!-- Statistics Cards -->
+    <div class="row">
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body">
+                    <h4>Total Employees</h4>
+                    <h1>{{ total_employees }}</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body">
+                    <h4>Active Employees</h4>
+                    <h1>{{ active_employees }}</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card bg-danger text-white shadow">
+                <div class="card-body">
+                    <h4>Inactive Employees</h4>
+                    <h1>{{ inactive_employees }}</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card bg-dark text-white shadow">
+                <div class="card-body">
+                    <h4>Departments</h4>
+                    <h1>{{ total_departments }}</h1>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+    <div class="row mb-4">
+
+        <!-- Department Chart -->
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Employees by Department</h5>
+                </div>
+
+                <div class="card-body" style="height:350px;">
+                    <canvas id="departmentChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Status Chart -->
+        <div class="col-lg-4">
+
+            <div class="card shadow">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Employee Status</h5>
+                </div>
+
+                <div class="card-body" style="height:350px;">
+                    <canvas id="statusChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Employees -->
+    <div class="card shadow">
+
+        <div class="card-header d-flex justify-content-between align-items-center">
+
+            <h4 class="mb-0">Recent Employees</h4>
+
+            <a href="{{ url_for('admin.add_employee') }}"
+               class="btn btn-primary">
+                + Add Employee
+            </a>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            <table class="table table-hover table-striped mb-0">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for employee in recent_employees %}
+
+                    <tr>
+
+                        <td>{{ employee.employee_id }}</td>
+
+                        <td>
+                            {{ employee.first_name }}
+                            {{ employee.last_name }}
+                        </td>
+
+                        <td>{{ employee.department }}</td>
+
+                        <td>
+
+                            {% if employee.status == "Active" %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-danger">Inactive</span>
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // ==========================
+    // Department Chart
+    // ==========================
+
+    const deptCanvas = document.getElementById("departmentChart");
+
+    if (deptCanvas) {
+
+        new Chart(deptCanvas, {
+
+            type: "bar",
+
+            data: {
+
+                labels: {{ dept_labels | tojson }},
+
+                datasets: [{
+
+                    label: "Employees",
+
+                    data: {{ dept_counts | tojson }},
+
+                    backgroundColor: [
+                        "#0d6efd",
+                        "#198754",
+                        "#ffc107",
+                        "#dc3545",
+                        "#6f42c1",
+                        "#20c997"
+                    ]
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+
+                        display: false
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+    // ==========================
+    // Employee Status Chart
+    // ==========================
+
+    const statusCanvas = document.getElementById("statusChart");
+
+    if (statusCanvas) {
+
+        new Chart(statusCanvas, {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: ["Active", "Inactive"],
+
+                datasets: [{
+
+                    data: [
+
+                        {{ active_employees|int }},
+                        {{ inactive_employees|int }}
+
+                    ],
+
+                    backgroundColor: [
+
+                        "#198754",
+                        "#dc3545"
+
+                    ],
+
+                    borderWidth: 1
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                cutout: "60%",
+
+                plugins: {
+
+                    legend: {
+
+                        position: "bottom"
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+{% endblock %}
